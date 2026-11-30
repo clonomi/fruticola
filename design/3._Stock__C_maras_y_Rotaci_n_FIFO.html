@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervisor de Packing — SGI Frutícola del Valle</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0f8bfa1eb2c24acf===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134137',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D4E7DF',
+        'on-primary-container': '#06372E',
+        'secondary': '#3B665B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2F5EE',
+        'on-secondary-container': '#134137',
+        'background': '#F2F7F5',
+        'on-background': '#1A2421',
+        'surface': '#F2F7F5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EBF3F0',
+        'surface-container': '#E5EFEA',
+        'surface-container-high': '#DCE8E2',
+        'surface-container-highest': '#D4E1DB',
+        'on-surface': '#1A2421',
+        'surface-variant': '#DCE4E0',
+        'on-surface-variant': '#404846',
+        'outline': '#717975',
+        'outline-variant': '#C0C8C4',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#003825',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#4D2600',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex">
+    <!-- Menú lateral izquierdo INTERMEDIO (5 opciones para Supervisor de Packing) -->
+    <aside class="w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between sticky top-0 self-start">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-primary-container/20">
+          <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary leading-tight">SGI · Frutícola</span>
+            <span class="font-body text-body-sm text-primary-container">del Valle Ltda.</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menú supervisión de planta" class="flex flex-col gap-gutter-xs">
+          <a href="#chambers-heading" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ac_unit</span>
+            <span>Monitor Cámaras de Frío</span>
+          </a>
+          <a href="#fifo-heading" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            <span>Stock en Tiempo Real</span>
+          </a>
+          <a href="#fifo-heading" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">low_priority</span>
+            <span>Rotación FIFO y Calidad</span>
+          </a>
+          <a href="#alerts-heading" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span>Alertas Preventivas</span>
+          </a>
+          <a href="../trazabilidad-lote/TrazabilidadLote.html" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+            <span>Consulta de Lotes</span>
+          </a>
+        </nav>
+
+        <div class="p-gutter-md rounded bg-secondary/40 border border-primary-container/20 flex items-start gap-2">
+          <span class="material-symbols-outlined text-[18px] text-primary-container shrink-0 mt-0.5" aria-hidden="true">lock</span>
+          <span class="font-body text-body-sm text-primary-container">Reportes Gerencia, APIs y RBAC ocultos para este rol.</span>
+        </div>
+      </div>
+
+      <div class="p-gutter-lg border-t border-primary-container/20">
+        <a href="../login-acceso/LoginAcceso.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Cambiar de Rol / Salir</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Contenedor principal -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <!-- Barra superior común -->
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+            Rol: Supervisor de Packing · Supervisión de Planta
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_done</span>
+            <span>En línea · Sincronización diferida activa</span>
+          </span>
+
+          <a href="#alerts-heading" aria-label="Alertas preventivas: 3 notificaciones" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-label text-label-md tabular-nums">
+              <span data-design-text-token="label-md">3</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Banner superior: Alertas Preventivas (HU-09) -->
+        <section aria-labelledby="alerts-heading" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h1 id="alerts-heading" class="font-headline text-title-lg text-on-surface">Alertas Preventivas (HU-09)</h1>
+            <span class="font-body text-body-sm text-on-surface-variant">3 lotes próximos a caducar o con prioridad inmediata</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="bg-error-container border border-error/20 rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-on-error-container shrink-0 mt-0.5" aria-hidden="true">warning</span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-on-error-container">Crítico · LOT-2026-0412</span>
+                <span class="font-body text-body-sm text-on-error-container">Cereza Santina (1.100 kg) · Prioridad inmediata a Línea 1.</span>
+              </div>
+            </div>
+
+            <div class="bg-warning-container border border-warning/20 rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-on-warning-container shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-on-warning-container">Prioridad FIFO · LOT-2026-0428</span>
+                <span class="font-body text-body-sm text-on-warning-container">Uva Thompson (1.450 kg) en Cámara 03 · Programar salida hoy.</span>
+              </div>
+            </div>
+
+            <div class="bg-warning-container border border-warning/20 rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-on-warning-container shrink-0 mt-0.5" aria-hidden="true">thermostat</span>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-md text-on-warning-container">Alerta · LOT-2026-0435</span>
+                <span class="font-body text-body-sm text-on-warning-container">Manzana Gala (920 kg) en Cámara 01 · Firmeza media.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bloque: Control de Cámaras de Frío (HU-06) -->
+        <section aria-labelledby="chambers-heading" class="flex flex-col gap-gutter-sm">
+          <h2 id="chambers-heading" class="font-headline text-title-lg text-on-surface">Control de Cámaras de Frío (HU-06)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm h-full">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Cámara 01</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Uvas y Manzanas</p>
+                </div>
+                <span class="font-mono text-mono-md text-success tabular-nums font-semibold">0,5 °C</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between font-label text-label-md">
+                  <span class="text-on-surface-variant">Ocupación</span>
+                  <span class="text-on-surface tabular-nums">84%</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 84%"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm h-full">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Cámara 02</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Cerezas Exportación</p>
+                </div>
+                <span class="font-mono text-mono-md text-success tabular-nums font-semibold">-0,5 °C</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between font-label text-label-md">
+                  <span class="text-on-surface-variant">Ocupación</span>
+                  <span class="text-on-surface tabular-nums">62%</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+                  <div class="h-full bg-success rounded-full" style="width: 62%"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm h-full">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Cámara 03</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Uvas Red Globe</p>
+                </div>
+                <span class="font-mono text-mono-md text-warning tabular-nums font-semibold">1,4 °C</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between font-label text-label-md">
+                  <span class="text-on-surface-variant">Ocupación</span>
+                  <span class="text-warning tabular-nums">91%</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+                  <div class="h-full bg-warning rounded-full" style="width: 91%"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm h-full">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Cámara 04</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Kiwis Hayward</p>
+                </div>
+                <span class="font-mono text-mono-md text-success tabular-nums font-semibold">0,0 °C</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between font-label text-label-md">
+                  <span class="text-on-surface-variant">Ocupación</span>
+                  <span class="text-on-surface tabular-nums">48%</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
+                  <div class="h-full bg-success rounded-full" style="width: 48%"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Tabla central: Stock Disponible y Cola de Rotación FIFO (HU-04, HU-08) -->
+        <section aria-labelledby="fifo-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 id="fifo-heading" class="font-headline text-title-lg text-on-surface">Stock Disponible y Cola de Rotación FIFO (HU-04, HU-08)</h2>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <div class="flex items-center gap-1 bg-surface-container-lowest p-1 rounded border border-outline-variant">
+                <button type="button" onclick="filterSpecies(&#39;Todas&#39;, this)" class="species-btn px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Todas</button>
+                <button type="button" onclick="filterSpecies(&#39;Uvas&#39;, this)" class="species-btn px-3 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Uvas</button>
+                <button type="button" onclick="filterSpecies(&#39;Cerezas&#39;, this)" class="species-btn px-3 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Cerezas</button>
+                <button type="button" onclick="filterSpecies(&#39;Manzanas&#39;, this)" class="species-btn px-3 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Manzanas</button>
+                <button type="button" onclick="filterSpecies(&#39;Kiwis&#39;, this)" class="species-btn px-3 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-md">Kiwis</button>
+              </div>
+
+              <select aria-label="Filtrar por estado de conservación" class="min-h-10 px-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded font-body text-body-sm text-on-surface">
+                <option>Estado: Todos</option>
+                <option>Prioridad Alta</option>
+                <option>Media</option>
+                <option>Normal</option>
+              </select>
+
+              <select aria-label="Filtrar por cámara" class="min-h-10 px-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded font-body text-body-sm text-on-surface">
+                <option>Cámara: Todas</option>
+                <option>Cámara 01</option>
+                <option>Cámara 02</option>
+                <option>Cámara 03</option>
+                <option>Cámara 04</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="packing-toast" class="hidden p-gutter-md rounded bg-success-container text-on-success-container flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span id="packing-toast-text" class="font-label text-label-md">Lote priorizado para salida inmediata a línea de packing.</span>
+          </div>
+
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low border-b border-outline-variant">
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant">ID Lote</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant">Especie / Variedad</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant">Peso</th>
+                    <th scope="col" aria-sort="ascending" class="px-3 py-3 font-label text-label-md text-primary">Cosecha</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant">Calidad</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant">Ubicación</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant">Prioridad FIFO</th>
+                    <th scope="col" class="px-3 py-3 font-label text-label-md text-on-surface-variant text-right">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="fifo-tbody" class="divide-y divide-outline-variant">
+                  <tr data-species="Cerezas" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">LOT-2026-0412</td>
+                    <td class="px-3 py-3 font-body text-body-md text-on-surface">Cerezas · Santina</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">1.100 kg</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">21/11/2026</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface">Cat. 1 · Madura</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface-variant">Cámara 02 · A1</td>
+                    <td class="px-3 py-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md shrink-0">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                        <span>Prioridad Alta</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 text-right">
+                      <button type="button" onclick="prioritizeLot(&#39;LOT-2026-0412&#39;)" class="inline-flex items-center justify-center gap-1 bg-primary text-on-primary px-2.5 py-1.5 rounded font-label text-label-md hover:bg-secondary transition-colors duration-state-change">Priorizar a Packing</button>
+                    </td>
+                  </tr>
+
+                  <tr data-species="Uvas" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">LOT-2026-0428</td>
+                    <td class="px-3 py-3 font-body text-body-md text-on-surface">Uvas · Thompson</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">1.450 kg</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">23/11/2026</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface">Cat. 1 · Óptima</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface-variant">Cámara 03 · C2</td>
+                    <td class="px-3 py-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                        <span>Media</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 text-right">
+                      <button type="button" onclick="prioritizeLot(&#39;LOT-2026-0428&#39;)" class="inline-flex items-center justify-center gap-1 bg-surface-container-lowest text-primary border border-outline-variant px-2.5 py-1.5 rounded font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change">Priorizar a Packing</button>
+                    </td>
+                  </tr>
+
+                  <tr data-species="Cerezas" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">LOT-2026-0482</td>
+                    <td class="px-3 py-3 font-body text-body-md text-on-surface">Cerezas · Lapins</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">1.250 kg</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">26/11/2026</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface">Cat. 1 · Firme</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface-variant">Cámara 02 · B4</td>
+                    <td class="px-3 py-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                        <span>Normal</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 text-right">
+                      <button type="button" onclick="prioritizeLot(&#39;LOT-2026-0482&#39;)" class="inline-flex items-center justify-center gap-1 bg-surface-container-lowest text-primary border border-outline-variant px-2.5 py-1.5 rounded font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change">Priorizar a Packing</button>
+                    </td>
+                  </tr>
+
+                  <tr data-species="Manzanas" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">LOT-2026-0477</td>
+                    <td class="px-3 py-3 font-body text-body-md text-on-surface">Manzanas · Gala</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">1.680 kg</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">27/11/2026</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface">Extra · Óptima</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface-variant">Cámara 01 · D3</td>
+                    <td class="px-3 py-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                        <span>Normal</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 text-right">
+                      <button type="button" onclick="prioritizeLot(&#39;LOT-2026-0477&#39;)" class="inline-flex items-center justify-center gap-1 bg-surface-container-lowest text-primary border border-outline-variant px-2.5 py-1.5 rounded font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change">Priorizar a Packing</button>
+                    </td>
+                  </tr>
+
+                  <tr data-species="Kiwis" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">LOT-2026-0479</td>
+                    <td class="px-3 py-3 font-body text-body-md text-on-surface">Kiwis · Hayward</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface tabular-nums">1.150 kg</td>
+                    <td class="px-3 py-3 font-mono text-mono-sm text-on-surface-variant tabular-nums">29/11/2026</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface">Cat. 1 · Óptima</td>
+                    <td class="px-3 py-3 font-body text-body-sm text-on-surface-variant">Cámara 04 · C1</td>
+                    <td class="px-3 py-3">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+                        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                        <span>Normal</span>
+                      </span>
+                    </td>
+                    <td class="px-3 py-3 text-right">
+                      <button type="button" onclick="prioritizeLot(&#39;LOT-2026-0479&#39;)" class="inline-flex items-center justify-center gap-1 bg-surface-container-lowest text-primary border border-outline-variant px-2.5 py-1.5 rounded font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change">Priorizar a Packing</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function filterSpecies(species, btn) {
+      document.querySelectorAll('.species-btn').forEach(b => {
+        b.className = 'species-btn px-3 py-1.5 rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-md';
+      });
+      btn.className = 'species-btn px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md';
+      document.querySelectorAll('#fifo-tbody tr').forEach(row => {
+        row.style.display = (species === 'Todas' || row.dataset.species === species) ? '' : 'none';
+      });
+    }
+
+    function prioritizeLot(lotId) {
+      const toast = document.getElementById('packing-toast');
+      document.getElementById('packing-toast-text').textContent = 'Lote ' + lotId + ' priorizado para salida inmediata a línea de packing.';
+      toast.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

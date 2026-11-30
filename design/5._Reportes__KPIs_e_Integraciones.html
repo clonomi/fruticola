@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerente / Administrador — SGI Frutícola del Valle</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0f8bfa1eb2c24acf===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134137',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D4E7DF',
+        'on-primary-container': '#06372E',
+        'secondary': '#3B665B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2F5EE',
+        'on-secondary-container': '#134137',
+        'background': '#F2F7F5',
+        'on-background': '#1A2421',
+        'surface': '#F2F7F5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EBF3F0',
+        'surface-container': '#E5EFEA',
+        'surface-container-high': '#DCE8E2',
+        'surface-container-highest': '#D4E1DB',
+        'on-surface': '#1A2421',
+        'surface-variant': '#DCE4E0',
+        'on-surface-variant': '#404846',
+        'outline': '#717975',
+        'outline-variant': '#C0C8C4',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#003825',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#4D2600',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex">
+    <!-- Menú lateral izquierdo COMPLETO DESBLOQUEADO (9 opciones en 3 secciones) -->
+    <aside class="w-64 shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between sticky top-0 self-start">
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+        <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-primary-container/20">
+          <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary leading-tight">SGI · Frutícola</span>
+            <span class="font-body text-body-sm text-primary-container">del Valle Ltda.</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menú completo de gerencia y administración" class="flex flex-col gap-gutter-md">
+          <!-- Sección Gerencia -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm font-label text-label-md uppercase tracking-wider text-primary-container/80">Gerencia</span>
+            <a href="#kpi-heading" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span>Dashboard KPIs y Metas</span>
+            </a>
+            <a href="../trazabilidad-lote/TrazabilidadLote.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timeline</span>
+              <span>Trazabilidad Exportación</span>
+            </a>
+            <a href="#reports-heading" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span>Reportes Exportables</span>
+            </a>
+          </div>
+
+          <!-- Sección Operación (acceso total) -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm font-label text-label-md uppercase tracking-wider text-primary-container/80">Operación</span>
+            <a href="../stock-camaras-fifo/StockCamarasFifo.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ac_unit</span>
+              <span>Stock y Cámaras</span>
+            </a>
+            <a href="../stock-camaras-fifo/StockCamarasFifo.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">low_priority</span>
+              <span>Rotación FIFO</span>
+            </a>
+            <a href="../registro-ingreso-salida/RegistroIngresoSalida.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_scanner</span>
+              <span>Registro Bodega</span>
+            </a>
+          </div>
+
+          <!-- Sección Administración (exclusiva) -->
+          <div class="flex flex-col gap-1">
+            <span class="px-gutter-sm font-label text-label-md uppercase tracking-wider text-primary-container/80">Administración</span>
+            <a href="#api-heading" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+              <span>Integraciones API (RF-09)</span>
+            </a>
+            <a href="#api-heading" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+              <span>Usuarios y Roles RBAC</span>
+            </a>
+            <a href="../trazabilidad-lote/TrazabilidadLote.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+              <span>Logs de Auditoría</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-primary-container/20">
+        <a href="../login-acceso/LoginAcceso.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-primary-container hover:bg-secondary/50 hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Cambiar de Rol / Salir</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Contenedor principal -->
+    <div class="flex-1 min-w-0 flex flex-col bg-surface">
+      <!-- Barra superior común -->
+      <header class="sticky top-0 z-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container border border-warning/30 font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">admin_panel_settings</span>
+            <span>Rol: Gerente de Operaciones / Administrador · Acceso Total</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_done</span>
+            <span>En línea · Sincronización diferida activa</span>
+          </span>
+
+          <a href="../stock-camaras-fifo/StockCamarasFifo.html" aria-label="Alertas preventivas: 3 notificaciones" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-label text-label-md tabular-nums">
+              <span data-design-text-token="label-md">3</span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Bloque 1: Fila superior de KPIs de Éxito del Negocio (RN-1, RN-2, RN-3) -->
+        <section aria-labelledby="kpi-heading" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <h1 id="kpi-heading" class="sr-only">Indicadores clave de éxito del negocio</h1>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm shadow-sm h-full">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-label text-label-lg text-on-surface-variant">Reducción de Mermas en Frío</span>
+              <span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">trending_down</span>
+            </div>
+            <div class="flex flex-col items-start gap-2">
+              <span class="font-display text-display-lg text-on-surface tabular-nums">34,2%</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span>Meta ≥30% cumplida</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm shadow-sm h-full">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-label text-label-lg text-on-surface-variant">Trazabilidad Exportada</span>
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">verified</span>
+            </div>
+            <div class="flex flex-col items-start gap-2">
+              <span class="font-display text-display-lg text-on-surface tabular-nums">100%</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+                <span>Meta: 100%</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm shadow-sm h-full">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-label text-label-lg text-on-surface-variant">Precisión Físico vs. Sistema</span>
+              <span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex flex-col items-start gap-2">
+              <span class="font-display text-display-lg text-on-surface tabular-nums">98,6%</span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                <span>Meta ≥98% · +40% vs. manual</span>
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bloques centrales: Trazabilidad Rápida + Reportes Exportables -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Bloque central izquierdo: Trazabilidad Rápida y Auditoría (HU-07, RNF-02.2) -->
+          <article class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-title text-title-lg text-on-surface">Trazabilidad Rápida y Auditoría</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">HU-07 · RNF-02.2 · Registro inalterable</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">Verificada</span>
+              </header>
+
+              <form class="flex items-center gap-gutter-sm" onsubmit="event.preventDefault();">
+                <input type="search" value="LOT-2026-0482" aria-label="Buscar ID de lote o contenedor" class="flex-1 min-h-11 px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded font-mono text-mono-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <a href="../trazabilidad-lote/TrazabilidadLote.html" class="min-h-11 inline-flex items-center justify-center px-gutter-md py-2 rounded bg-secondary text-on-secondary font-label text-label-md hover:bg-primary transition-colors duration-state-change">Buscar</a>
+              </form>
+
+              <!-- Línea de tiempo resumida -->
+              <ol class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <li class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-primary">1. Productor</span>
+                  <span class="font-body text-body-sm text-on-surface">Los Robles</span>
+                </li>
+                <li class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-primary">2. Recepción</span>
+                  <span class="font-body text-body-sm text-on-surface">RFID Packing</span>
+                </li>
+                <li class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-primary">3. Cámara</span>
+                  <span class="font-body text-body-sm text-on-surface">Cám. 02 · B4</span>
+                </li>
+                <li class="p-gutter-sm rounded bg-primary-container border border-primary/30 flex flex-col gap-0.5">
+                  <span class="font-label text-label-md text-on-primary-container">4. Contenedor</span>
+                  <span class="font-mono text-mono-sm text-on-primary-container">EXP-8841</span>
+                </li>
+              </ol>
+            </div>
+
+            <footer class="pt-gutter-sm border-t border-outline-variant">
+              <a href="../trazabilidad-lote/TrazabilidadLote.html" class="w-full min-h-11 inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-md py-2.5 rounded font-label text-label-md hover:bg-secondary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span>Ver Log Inalterable (Fecha/Hora/Usuario/Acción)</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Bloque central derecho: Generación de Reportes Exportables (HU-10, 11, 12) -->
+          <article id="reports-heading" class="lg:col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm h-full">
+            <header>
+              <h2 class="font-title text-title-lg text-on-surface">Generación de Reportes Exportables</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">HU-10, HU-11, HU-12 · Descarga directa PDF y Excel</p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Reporte de Inventario</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Stock vigente en cámaras y prioridad FIFO</p>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-secondary">PDF</button>
+                  <button type="button" class="px-3 py-2 rounded bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-secondary-container">Excel</button>
+                </div>
+              </div>
+
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Reporte de Despachos</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Lotes embarcados y contenedores asignados</p>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-secondary">PDF</button>
+                  <button type="button" class="px-3 py-2 rounded bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-secondary-container">Excel</button>
+                </div>
+              </div>
+
+              <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface">Reporte de Rendimiento</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant">Mermas en frío, precisión y cumplimiento</p>
+                </div>
+                <div class="flex items-center gap-gutter-xs shrink-0">
+                  <button type="button" class="px-3 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-secondary">PDF</button>
+                  <button type="button" class="px-3 py-2 rounded bg-surface-container-lowest text-primary border border-outline-variant font-label text-label-md hover:bg-secondary-container">Excel</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bloque inferior exclusivo de Administrador: Estado de Integraciones API y Control RBAC -->
+        <section aria-labelledby="api-heading" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">hub</span>
+              <div>
+                <h2 id="api-heading" class="font-title text-title-md text-on-surface">Estado de Integraciones API y Control RBAC</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Conectores externos activos (RF-09) y administración de permisos</p>
+              </div>
+            </div>
+
+            <button type="button" class="min-h-10 inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-2 rounded font-label text-label-md hover:bg-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">manage_accounts</span>
+              <span>Gestionar Permisos de Usuarios</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="p-gutter-md rounded bg-success-container/50 border border-success/20 flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">Módulo de Ventas</span>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-on-success-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                <span>En línea</span>
+              </span>
+            </div>
+
+            <div class="p-gutter-md rounded bg-success-container/50 border border-success/20 flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">Logística y Despacho</span>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-on-success-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                <span>En línea</span>
+              </span>
+            </div>
+
+            <div class="p-gutter-md rounded bg-success-container/50 border border-success/20 flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">Facturación Externa (Solo intercambio)</span>
+              <span class="inline-flex items-center gap-1 font-label text-label-md text-on-success-container">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                <span>En línea</span>
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

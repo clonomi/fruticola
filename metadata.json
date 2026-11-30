@@ -1,0 +1,6 @@
+{
+  "name": "SGI · Frutícola del Valle Ltda.",
+  "description": "Sistema de Gestión de Inventario, Cámaras de Frío, Rotación FIFO y Trazabilidad en Packing con Control RBAC para Frutícola del Valle Ltda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

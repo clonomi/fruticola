@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Inteligente RBAC — SGI Frutícola del Valle Ltda.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0f8bfa1eb2c24acf===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#134137',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D4E7DF',
+        'on-primary-container': '#06372E',
+        'secondary': '#3B665B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2F5EE',
+        'on-secondary-container': '#134137',
+        'background': '#F2F7F5',
+        'on-background': '#1A2421',
+        'surface': '#F2F7F5',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EBF3F0',
+        'surface-container': '#E5EFEA',
+        'surface-container-high': '#DCE8E2',
+        'surface-container-highest': '#D4E1DB',
+        'on-surface': '#1A2421',
+        'surface-variant': '#DCE4E0',
+        'on-surface-variant': '#404846',
+        'outline': '#717975',
+        'outline-variant': '#C0C8C4',
+        'success': '#006C4A',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#003825',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#4D2600',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+    <!-- Panel izquierdo: Tarjeta de inicio de sesión -->
+    <section class="lg:col-span-7 flex flex-col justify-between p-gutter-lg md:p-gutter-xl bg-surface">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+          </div>
+          <span class="font-headline text-title-md text-primary">SGI · Frutícola del Valle</span>
+        </div>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_done</span>
+          <span data-design-text-token="label-md">En línea · Sincronización activa</span>
+        </span>
+      </div>
+
+      <div class="w-full max-w-lg mx-auto my-gutter-lg">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              SGI - Frutícola del Valle Ltda.
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Control de Inventario y Trazabilidad en Packing · Acceso RBAC
+            </p>
+          </header>
+
+          <form id="login-form" class="flex flex-col gap-gutter-md" onsubmit="handleLogin(event)">
+            <!-- Usuario o correo -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Usuario o correo</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">person</span>
+                <input id="username" type="text" required value="cmendez@fruticoladelvalle.cl" placeholder="usuario@fruticoladelvalle.cl" class="w-full min-h-11 pl-10 pr-gutter-md py-2.5 bg-surface-container-lowest border border-outline-variant rounded font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+
+            <!-- Contraseña -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Contraseña</label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="password" type="password" required value="••••••••••••" placeholder="Ingrese su contraseña" class="w-full min-h-11 pl-10 pr-12 py-2.5 bg-surface-container-lowest border border-outline-variant rounded font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change">
+                <button type="button" id="toggle-password" onclick="togglePasswordVisibility()" aria-label="Mostrar u ocultar contraseña" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span id="password-eye-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5 text-on-surface-variant pt-1">
+                <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Autenticación encriptada · Protocolo HTTPS/TLS 1.3</span>
+              </div>
+            </div>
+
+            <!-- Selector de perfil de demostración (3 botones tipo tarjeta) -->
+            <fieldset class="flex flex-col gap-gutter-sm pt-gutter-xs">
+              <legend data-design-text-token="label-md" class="font-label text-label-md text-on-surface mb-1">Previsualizar interfaz según rol RBAC</legend>
+              <div class="flex flex-col gap-gutter-sm">
+                <label class="cursor-pointer">
+                  <input type="radio" name="rbac-role" value="../registro-ingreso-salida/RegistroIngresoSalida.html" data-email="cmendez@fruticoladelvalle.cl" checked onchange="syncDemoEmail(this)" class="peer sr-only">
+                  <div class="px-gutter-md py-3 rounded border border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-sm transition-colors duration-state-change peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container hover:bg-surface-container">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warehouse</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Encargado de Bodega</span>
+                    </div>
+                    <span class="font-body text-body-sm opacity-80">Menú 3 opciones · Flujo táctil</span>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="rbac-role" value="../stock-camaras-fifo/StockCamarasFifo.html" data-email="vsoto@fruticoladelvalle.cl" onchange="syncDemoEmail(this)" class="peer sr-only">
+                  <div class="px-gutter-md py-3 rounded border border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-sm transition-colors duration-state-change peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container hover:bg-surface-container">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ac_unit</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Supervisor de Packing</span>
+                    </div>
+                    <span class="font-body text-body-sm opacity-80">Menú 5 opciones · Cámaras y FIFO</span>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="rbac-role" value="../reportes-kpis/ReportesKpis.html" data-email="rvial@fruticoladelvalle.cl" onchange="syncDemoEmail(this)" class="peer sr-only">
+                  <div class="px-gutter-md py-3 rounded border border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-sm transition-colors duration-state-change peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container hover:bg-surface-container">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md">Gerente / Administrador</span>
+                    </div>
+                    <span class="font-body text-body-sm opacity-80">Menú 9 opciones · Acceso Total</span>
+                  </div>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Botón principal -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-3.5 min-h-12 rounded font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span data-design-text-token="label-lg">Iniciar Sesión</span>
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-center gap-gutter-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">sync</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-center">
+              Disponibilidad 24/7 Temporada de Exportación · Modo Offline con sincronización diferida
+            </span>
+          </footer>
+        </article>
+      </div>
+
+      <div class="text-center font-body text-body-sm text-on-surface-variant">
+        SGI · Frutícola del Valle Ltda. — Planta de Packing y Almacenamiento Refrigerado
+      </div>
+    </section>
+
+    <!-- Panel derecho: Explicación visual de los niveles de acceso RBAC -->
+    <aside class="lg:col-span-5 bg-primary text-on-primary p-gutter-xl flex flex-col justify-center gap-gutter-xl">
+      <div class="max-w-md mx-auto flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md uppercase tracking-wider text-primary-container">Control de Acceso RBAC (RNF-02.1)</span>
+          <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+            Interfaz adaptada a cada rol operativo
+          </h2>
+          <p class="font-body text-body-md text-primary-container text-pretty">
+            Cada perfil visualiza únicamente las herramientas, menús y acciones autorizadas para su función en planta.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-secondary/40 border border-primary-container/20">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">qr_code_scanner</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-md text-on-primary">1. Operativo de Bodega</h3>
+              <p class="font-body text-body-sm text-primary-container">Acceso restringido (3 módulos). Flujo táctil en 3 pasos para escaneo RFID/Código y ubicación en cámaras.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-secondary/40 border border-primary-container/20">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">ac_unit</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-md text-on-primary">2. Supervisión de Packing</h3>
+              <p class="font-body text-body-sm text-primary-container">Acceso táctico intermedio (5 módulos). Monitoreo de cámaras de frío, alertas preventivas y cola FIFO.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-gutter-md p-gutter-md rounded-md bg-secondary/40 border border-primary-container/20">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">admin_panel_settings</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-md text-on-primary">3. Administración Total</h3>
+              <p class="font-body text-body-sm text-primary-container">Acceso completo (9 módulos). KPIs estratégicos, trazabilidad a contenedor, reportes, APIs y permisos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    function togglePasswordVisibility() {
+      const input = document.getElementById('password');
+      const icon = document.getElementById('password-eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function syncDemoEmail(radio) {
+      const email = radio.getAttribute('data-email');
+      if (email) {
+        document.getElementById('username').value = email;
+      }
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const selected = document.querySelector('input[name="rbac-role"]:checked');
+      const target = selected ? selected.value : '../registro-ingreso-salida/RegistroIngresoSalida.html';
+      window.location.href = target;
+    }
+  </script>
+
+
+</body></html>
